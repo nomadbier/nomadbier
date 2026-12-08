@@ -79,7 +79,7 @@ add('', {
 <figure class="hero-etikett"><img src="assets/img/etikette-600.jpg" width="600" height="599" alt="Etikette von NOMAD BIER mit Planwagen und Damast-Muster"><figcaption>${esc(first.name)}, ${R.facts(first)}</figcaption></figure></div></section>
 <section class="abschnitt"><div class="container"><div class="zentriert"><h2>Unser erstes Bier</h2>${ORN}</div><div class="bier-raster" data-bierliste>${N.beers.map((b) => R.beerCard(b, '')).join('')}</div></div></section>
 <section class="abschnitt gruen"><div class="container zwei"><div><h2>Bier, Regionen und Geschichten</h2>
-<p>NOMAD BIER verbindet Bier mit Orten und Erzählungen. Auf der Bierkarte der Schweiz finden Sie jedes Bier bei seiner Region, sobald diese feststeht. Der Kanton Freiburg ist dort besonders hervorgehoben.</p>
+<p>NOMAD BIER verbindet Bier mit Orten und Erzählungen. Auf der Bierkarte der Schweiz finden Sie jedes Bier bei seiner Region. Das Hintercheer Lager gehört in den Kanton Freiburg, genauer in den Sensebezirk nach Heitenried. Diese Ecke ist auf der Karte besonders hervorgehoben.</p>
 <p class="knoepfe"><a class="btn" href="bierkarte/">Zur Bierkarte</a> <a class="btn btn-hell" href="ueber-uns/">Über NOMAD BIER</a></p></div>
 <div class="foto-ph rahmen" style="background-color:var(--perg);color:var(--braun)">${ph('Foto oder Illustration, z. B. Brauerei oder Region')}</div></div></section>
 <section class="abschnitt"><div class="container zwei"><div><h2>Direkt bei uns bestellen</h2>
@@ -128,7 +128,7 @@ add('geschichte/', {
     `<div class="container"><ol class="zeitleiste">` +
     tl('2025', 'Gründungsjahr', `Das Logo trägt den Zusatz «Est. 2025». ${ph('Monat und Anlass der Gründung bestätigen')}`) +
     tl(ph('Datum'), 'Die erste Idee', ph('Wie begann alles? Wer hatte die Idee?')) +
-    tl(ph('Datum'), 'Das erste Bier', `Das ${esc(first.name)} ist das erste Bier von NOMAD BIER. ${ph('Wie ist das Rezept und der Name entstanden?')}`) +
+    tl(ph('Datum'), 'Das erste Bier', `Das ${esc(first.name)} ist das erste Bier von NOMAD BIER. Die ersten Sude entstanden im Hintercheer im Sensebezirk (Kanton Freiburg), in einem alten Wohnwagen. ${ph('Wie ist das Rezept entstanden?')}`) +
     tl(ph('Datum'), 'Nächster Meilenstein', ph('z. B. erste Abfüllung, erster Markt, neues Bier')) +
     `</ol><div class="bier-raster" style="padding-bottom:4rem"><div class="foto-ph rahmen">${ph('Historisches Foto')}</div><div class="foto-ph rahmen">${ph('Foto aus der Brauerei')}</div><div class="foto-ph rahmen">${ph('Foto: Menschen hinter NOMAD BIER')}</div></div></div>`
 });

@@ -96,7 +96,7 @@
   var perRegion = {};
   N.beers.forEach(function (b) {
     if (!b.region || !N.region(b.region)) return;
-    var r = N.region(b.region), n = perRegion[r.id] = (perRegion[r.id] || 0) + 1, p = P(r.lon, r.lat);
+    var r = N.region(b.region), n = perRegion[r.id] = (perRegion[r.id] || 0) + 1, p = P(b.lon || r.lon, b.lat || r.lat);
     var m = el('g', { class: 'marker', transform: 'translate(' + (p[0] + (n - 1) * 20) + ' ' + (p[1] - 12) + ')', tabindex: 0, role: 'button', 'aria-label': 'Bier ' + b.name + ' anzeigen', 'data-beer': b.id }, [
       el('path', { d: 'M0,0 C-11,-14 -11,-26 0,-26 C11,-26 11,-14 0,0 Z', fill: '#8a2b1d', stroke: '#f1e6cc', 'stroke-width': 1.5 }), el('circle', { cy: -17, r: 4, fill: '#f1e6cc' })
     ]);
@@ -112,7 +112,7 @@
     if (beerId) bs = bs.filter(function (b) { return b.id === beerId; });
     var h = '<h2 tabindex="-1" id="info-titel">' + R.esc(r.name) + '</h2>';
     if (bs.length) {
-      h += bs.map(function (b) { return '<div class="info-bier"><img src="' + root + (b.imageSmall || b.image) + '" width="200" height="200" alt="Etikette des ' + R.esc(b.name) + '"><div><h3>' + R.esc(b.name) + '</h3><p class="fakten">' + R.esc(b.style) + ', ' + R.facts(b) + '</p><p>' + R.txt(b.story) + '</p><p><a class="btn" href="' + root + 'biere/' + b.id + '/">Zum Bier</a></p></div></div>'; }).join('');
+      h += bs.map(function (b) { return '<div class="info-bier"><img src="' + root + (b.imageSmall || b.image) + '" width="200" height="200" alt="Etikette des ' + R.esc(b.name) + '"><div><h3>' + R.esc(b.name) + '</h3><p class="fakten">' + R.esc(b.style) + ', ' + R.facts(b) + '</p>' + (b.regionDetail ? '<p class="fakten">' + R.esc(b.regionDetail) + '</p>' : '') + R.paras(b.story, 1) + '<p><a class="btn" href="' + root + 'biere/' + b.id + '/">Zum Bier</a></p></div></div>'; }).join('');
     } else {
       h += '<p>In dieser Region ist noch kein Bier eingetragen.</p>';
     }

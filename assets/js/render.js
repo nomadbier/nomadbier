@@ -11,6 +11,20 @@
     R.txt = function (s) {
       return /^\[Platzhalter/.test(s) ? '<span class="ph">' + R.esc(s) + '</span>' : R.esc(s);
     };
+    /* Absätze (getrennt durch Leerzeile); «Passt zu:» wird hervorgehoben. max = Anzahl Absätze. */
+    R.paras = function (s, max) {
+      var parts = String(s).split(/\n\s*\n/);
+      if (max) parts = parts.slice(0, max);
+      return parts.map(function (t) {
+        if (/^\[Platzhalter/.test(t)) return '<p>' + R.txt(t) + '</p>';
+        var m = /^(Passt zu:)(.*)$/.exec(t);
+        return '<p>' + (m ? '<strong>' + R.esc(m[1]) + '</strong>' + R.esc(m[2]) : R.esc(t)) + '</p>';
+      }).join('');
+    };
+    R.place = function (b) {
+      var r = b.region && N.region(b.region);
+      return r ? r.name + (b.regionDetail ? ', ' + b.regionDetail : '') : 'Noch nicht zugeordnet';
+    };
     R.regionName = function (b) {
       var r = b.region && N.region(b.region);
       return r ? r.name : 'Noch nicht zugeordnet';
@@ -37,7 +51,7 @@
 
     R.beerDetail = function (b, root) {
       var url = N.site.url + '/biere/' + b.id + '/';
-      var reg = b.region ? R.esc(R.regionName(b)) : '<span class="ph">Noch nicht zugeordnet</span>';
+      var reg = b.region ? R.esc(R.place(b)) : '<span class="ph">Noch nicht zugeordnet</span>';
       return '<article class="bier-detail container">' +
         '<div class="bier-detail-bild rahmen"><img src="' + root + b.image + '" width="1200" height="1198" alt="Etikette des ' + R.esc(b.name) + '"></div>' +
         '<div class="bier-detail-text"><h1>' + R.esc(b.name) + '</h1>' +
@@ -46,9 +60,9 @@
         '<div><dt>Flaschengrösse</dt><dd>' + b.sizeCl + '\u00a0cl</dd></div>' +
         '<div><dt>Alkoholgehalt</dt><dd>' + String(b.abv).replace('.', ',') + '\u00a0%\u00a0Vol.</dd></div>' +
         '<div><dt>Herkunftsregion</dt><dd>' + reg + '</dd></div></dl>' +
-        '<h2>Beschreibung</h2><p>' + R.txt(b.description) + '</p>' +
-        '<h2>Geschichte und Region</h2><p>' + R.txt(b.story) + '</p>' +
-        (b.region ? '' : '<p class="hinweis">' + R.esc(b.regionNote || '') + '</p>') +
+        '<h2>Beschreibung</h2>' + R.paras(b.description) + (b.note ? '<p class="hinweis">' + R.esc(b.note) + '</p>' : '') +
+        '<h2>Geschichte und Region</h2>' + R.paras(b.story) +
+        (b.region || !b.regionNote ? '' : '<p class="hinweis">' + R.esc(b.regionNote) + '</p>') +
         '<h2>Preise</h2><div class="tabelle-wrap"><table class="preise"><thead><tr><th>Gebinde</th><th>Pro Flasche</th><th class="num">Total</th></tr></thead><tbody>' + R.priceRows(b) + '</tbody></table></div>' +
         '<p class="knoepfe"><a class="btn" href="' + root + 'shop/?add=' + b.id + '">Zum Shop</a> ' +
         '<a class="btn btn-hell" href="' + root + 'bierkarte/#' + b.id + '">Auf der Bierkarte</a></p>' +
@@ -58,7 +72,7 @@
     R.jsonLd = function (b) {
       var o = {
         '@context': 'https://schema.org', '@type': 'Product', name: b.name,
-        description: b.description.indexOf('[Platzhalter') === 0 ? b.name + ', ' + b.style + ' von NOMAD BIER, ' + b.sizeCl + ' cl, ' + b.abv + ' % Vol.' : b.description,
+        description: b.description.indexOf('[Platzhalter') === 0 ? b.name + ', ' + b.style + ' von NOMAD BIER, ' + b.sizeCl + ' cl, ' + b.abv + ' % Vol.' : b.description.replace(/\s*\n\s*/g, ' '),
         image: N.site.url + '/' + b.image, brand: { '@type': 'Brand', name: 'NOMAD BIER' },
         url: N.site.url + '/biere/' + b.id + '/',
         offers: { '@type': 'Offer', priceCurrency: 'CHF', price: (b.prices.single / 100).toFixed(2), availability: 'https://schema.org/InStock', url: N.site.url + '/shop/?add=' + b.id }
