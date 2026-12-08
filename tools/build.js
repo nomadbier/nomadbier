@@ -53,11 +53,11 @@ ${o.jsonld ? `<script type="application/ld+json">${o.jsonld}</script>` : ''}
 ${o.body}
 </main>
 <footer class="fuss"><div class="container"><div class="fuss-raster">
-<div><a class="fuss-logo" href="${root}" aria-label="NOMAD BIER, zur Startseite"><img src="${root}assets/logo/nomad-logo.svg" width="96" height="96" alt="NOMAD BIER"></a>
+<div><a class="fuss-logo" href="${root}" aria-label="NOMAD BIER, zur Startseite"><img src="${root}assets/logo/nomad-etikette.svg" width="112" height="112" alt="NOMAD BIER" loading="lazy"></a>
 <p>Schweizer Craft-Bier mit Wanderlust.</p></div>
 <div><h2>Seiten</h2><ul>${NAV.map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
 <div><h2>Kontakt</h2><ul><li><a href="mailto:${N.site.email}">${N.site.email}</a></li>
-<li>${ph('Instagram-Link')}</li><li>${ph('Facebook-Link')}</li></ul></div>
+<li><a href="https://www.instagram.com/nomad_bier/" target="_blank" rel="noopener">Instagram: nomad_bier</a></li></ul></div>
 </div><p class="fuss-unten">© ${new Date().getFullYear()} NOMAD BIER. <a href="${root}impressum/">Impressum</a>, <a href="${root}datenschutz/">Datenschutz</a>. Alkoholhaltige Getränke: Abgabe nur an Personen ab 18 Jahren.</p></div></footer>
 ${scripts.map((s) => `<script src="${root}assets/js/${s}" defer></script>`).join('\n')}
 </body>
@@ -71,7 +71,7 @@ const first = N.beers[0];
 /* ---------- Startseite ---------- */
 add('', {
   desc: 'NOMAD BIER ist eine Schweizer Craft-Bier-Marke. Entdecken Sie das Hintercheer Lager, die Bierkarte der Schweiz und bestellen Sie direkt im Shop.',
-  jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'NOMAD BIER', url: N.site.url, email: N.site.email, logo: N.site.url + '/assets/logo/nomad-logo.svg' }),
+  jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'NOMAD BIER', url: N.site.url, email: N.site.email, sameAs: ['https://www.instagram.com/nomad_bier/'], logo: N.site.url + '/assets/logo/nomad-logo.svg' }),
   body: `<section class="hero"><div class="container hero-innen"><div>
 <h1>${esc(N.site.slogan)}</h1>
 <p class="lead">Mit dem Hintercheer Lager hat die Reise begonnen.</p>
@@ -79,7 +79,7 @@ add('', {
 <figure class="hero-etikett"><img src="assets/img/etikette-600.jpg" width="600" height="599" alt="Etikette von NOMAD BIER mit Planwagen und Damast-Muster"><figcaption>${esc(first.name)}, ${R.facts(first)}</figcaption></figure></div></section>
 <section class="abschnitt"><div class="container"><div class="zentriert"><h2>Unser erstes Bier</h2>${ORN}</div><div class="bier-raster" data-bierliste>${N.beers.map((b) => R.beerCard(b, '')).join('')}</div></div></section>
 <section class="abschnitt gruen"><div class="container zwei"><div><h2>Bier, Regionen und Geschichten</h2>
-<p>NOMAD BIER verbindet Bier mit Orten und Erzählungen. Auf der Bierkarte der Schweiz finden Sie jedes Bier bei seiner Region. Das Hintercheer Lager gehört in den Kanton Freiburg, genauer in den Sensebezirk nach Heitenried. Diese Ecke ist auf der Karte besonders hervorgehoben.</p>
+<p>NOMAD BIER verbindet Bier mit Orten und Erzählungen. Auf der Bierkarte der Schweiz finden Sie jedes Bier bei seiner Region.</p>
 <p class="knoepfe"><a class="btn" href="bierkarte/">Zur Bierkarte</a> <a class="btn btn-hell" href="ueber-uns/">Über NOMAD BIER</a></p></div>
 <div class="foto-ph rahmen" style="background-color:var(--perg);color:var(--braun)">${ph('Foto oder Illustration, z. B. Brauerei oder Region')}</div></div></section>
 <section class="abschnitt"><div class="container zwei"><div><h2>Direkt bei uns bestellen</h2>
@@ -93,9 +93,11 @@ add('ueber-uns/', {
   title: 'Über NOMAD BIER', desc: 'NOMAD BIER ist eine Schweizer Craft-Bier-Marke: Handwerk, Tradition und neue Ideen, verbunden mit Regionen und Geschichten.',
   body: head('Über NOMAD BIER', 'Eine Schweizer Craft-Bier-Marke, die Bier, Regionen und Geschichten verbindet.') + `<div class="container zwei"><div class="text-seite">
 <h2>Schweizer Bierkultur</h2><p>Bier gehört in der Schweiz zu Festen, Vereinen und dem Feierabend. Handwerkliche Biere stehen für Vielfalt und Eigenständigkeit. NOMAD BIER versteht sich als Teil dieser Kultur.</p>
-<h2>Handwerk und Leidenschaft</h2><p>Gutes Bier entsteht aus Sorgfalt und Geduld. ${ph('Was ist Ihnen beim Bier besonders wichtig? 2 bis 3 Sätze in Ihren Worten')}</p>
-<h2>Tradition trifft auf neue Ideen</h2><p>Der Planwagen im Logo steht für das Unterwegssein. Er verbindet Altbewährtes mit dem Mut, neue Wege zu gehen. ${ph('Konkretes Beispiel, wie NOMAD BIER Tradition und Neues verbindet')}</p>
-<h2>Die Idee hinter NOMAD BIER</h2><p>${ph('Wie ist die Idee entstanden? Wer steckt dahinter? Bitte nur bestätigte Angaben eintragen')}</p>
+<h2>Handwerk und Leidenschaft</h2><p>Gutes Bier entsteht aus Sorgfalt und Geduld.</p>
+<p>Wir brauen unser Bier möglichst regional und von Hand. Dabei setzen wir bewusst auf kleine Mengen statt auf Massenproduktion. Jedes Bier entsteht mit viel handwerklichem Können, Sorgfalt und Herzblut.</p>
+<h2>Vision</h2><p>Unsere Vision ist es, wie Nomaden mit unserem Planwagen und unserer Brauerei immer wieder aufzubrechen, neue Biersorten zu entdecken und dabei neue Regionen der Schweiz zu erforschen.</p>
+<p>Jedes neue Rezept soll seine eigene Geschichte erzählen – inspiriert von einer Region, ihren Besonderheiten und einer Idee, die uns begeistert.</p>
+<p>So verbinden wir Bier, Handwerk und Geschichten und nehmen euch mit auf unsere Reise durch die Schweiz.</p>
 <h2>Bier, Regionen und Geschichten</h2><p>Jedes Bier von NOMAD BIER soll einer Schweizer Region und einer eigenen Geschichte zugeordnet werden. Auf der <a href="../bierkarte/">Bierkarte</a> wird diese Verbindung sichtbar.</p></div>
 <div><div class="foto-ph rahmen">${ph('Foto: Team oder Brauerei')}</div><p class="fakten zentriert" style="margin-top:1rem">Das Logo trägt das Jahr 2025.</p></div></div>
 <div class="container zentriert" style="padding-bottom:4rem"><p class="knoepfe" style="justify-content:center"><a class="btn" href="../biere/">Unsere Biere</a> <a class="btn btn-hell" href="../geschichte/">Unsere Geschichte</a></p></div>`
@@ -124,13 +126,14 @@ add('bierkarte/', {
 const tl = (j, t, d) => `<li><span class="zeit-jahr">${j}</span><h3>${t}</h3><p>${d}</p></li>`;
 add('geschichte/', {
   title: 'Unsere Geschichte', desc: 'Die Geschichte von NOMAD BIER: Zeitleiste von der ersten Idee bis zum ersten Bier.',
-  body: head('Unsere Geschichte', 'Die Zeitleiste von NOMAD BIER. Bestätigte Angaben stehen fest, alles andere ist als Platzhalter markiert.') +
+  body: head('Unsere Geschichte', 'Die Zeitleiste von NOMAD BIER.') +
     `<div class="container"><ol class="zeitleiste">` +
-    tl('2025', 'Gründungsjahr', `Das Logo trägt den Zusatz «Est. 2025». ${ph('Monat und Anlass der Gründung bestätigen')}`) +
-    tl(ph('Datum'), 'Die erste Idee', ph('Wie begann alles? Wer hatte die Idee?')) +
-    tl(ph('Datum'), 'Das erste Bier', `Das ${esc(first.name)} ist das erste Bier von NOMAD BIER. Die ersten Sude entstanden im Hintercheer im Sensebezirk (Kanton Freiburg), in einem alten Wohnwagen. ${ph('Wie ist das Rezept entstanden?')}`) +
-    tl(ph('Datum'), 'Nächster Meilenstein', ph('z. B. erste Abfüllung, erster Markt, neues Bier')) +
-    `</ol><div class="bier-raster" style="padding-bottom:4rem"><div class="foto-ph rahmen">${ph('Historisches Foto')}</div><div class="foto-ph rahmen">${ph('Foto aus der Brauerei')}</div><div class="foto-ph rahmen">${ph('Foto: Menschen hinter NOMAD BIER')}</div></div></div>`
+    tl('2025', 'Gründungsjahr', 'NOMAD BIER wird gegründet.') +
+    tl('2025–2026', 'Probephase', 'Wir tasten uns an Rezept und Handwerk heran.') +
+    tl('Juli 2026', 'Neues Team', 'Wir sind jetzt zu dritt.') +
+    tl('September 2026', 'Neuer Standort', 'Unsere Brauerei zieht um: nach Tasberg in St. Ursen.') +
+    tl('Januar 2027', 'Unser erstes Bier', `${esc(first.name)}. <a href="../biere/${first.id}/">Zum Bier</a>`) +
+    `</ol></div>`
 });
 
 /* ---------- Shop ---------- */
@@ -149,15 +152,15 @@ add('kontakt/', {
   body: head('Kontakt', 'Fragen zu unseren Bieren oder zu Ihrer Bestellung?') +
     `<div class="container text-seite"><h2>E-Mail</h2><p><a href="mailto:${N.site.email}">${N.site.email}</a></p>
 <h2>Abholung</h2><p>Die Abholung erfolgt nach Vereinbarung, entweder als private Übergabe oder bei der Brauerei. Nach Ihrer Bestellung melden wir uns bei Ihnen.</p>
-<h2>Weitere Angaben</h2><p>Adresse: ${ph('Adresse der Brauerei, nur wenn öffentlich')}<br>Telefon: ${ph('Telefonnummer, optional')}</p>
-<h2>Social Media</h2><p>Instagram: ${ph('Link')}<br>Facebook: ${ph('Link')}</p></div>`
+<h2>Adresse</h2><p>NOMAD BIER<br>Tasberg 31A<br>1717 St. Ursen<br>Schweiz</p>
+<h2>Social Media</h2><p><a href="https://www.instagram.com/nomad_bier/" target="_blank" rel="noopener">Instagram: nomad_bier</a></p></div>`
 });
 
 /* ---------- Impressum / Datenschutz ---------- */
 add('impressum/', {
   title: 'Impressum', desc: 'Impressum von NOMAD BIER.',
   body: head('Impressum') + `<div class="container text-seite"><p class="hinweis">Diese Seite ist eine Vorlage. Bitte alle Platzhalter mit den korrekten Angaben ersetzen und die rechtlichen Pflichtangaben prüfen.</p>
-<h2>Betreiber</h2><p>NOMAD BIER<br>Inhaber/in: ${ph('Name')}<br>Rechtsform: ${ph('z. B. Einzelfirma, Verein, GmbH')}<br>Adresse: ${ph('Strasse, PLZ, Ort')}<br>Land: Schweiz</p>
+<h2>Betreiber</h2><p>NOMAD BIER<br>Inhaber/in: ${ph('Name')}<br>Rechtsform: ${ph('z. B. Einzelfirma, Verein, GmbH')}<br>Adresse: Tasberg 31A, 1717 St. Ursen<br>Land: Schweiz</p>
 <h2>Kontakt</h2><p>E-Mail: <a href="mailto:${N.site.email}">${N.site.email}</a><br>Telefon: ${ph('optional')}</p>
 <h2>Handelsregister und UID</h2><p>${ph('Falls vorhanden: UID-Nummer und Handelsregistereintrag')}</p>
 <h2>Haftungsausschluss</h2><p>${ph('Haftungsausschluss und Urheberrechtshinweis nach Bedarf')}</p></div>`
@@ -165,7 +168,7 @@ add('impressum/', {
 add('datenschutz/', {
   title: 'Datenschutz', desc: 'Datenschutzhinweise von NOMAD BIER.',
   body: head('Datenschutz') + `<div class="container text-seite"><p class="hinweis">Diese Seite ist eine Vorlage und ersetzt keine Rechtsberatung. Bitte Platzhalter ausfüllen und den Text prüfen.</p>
-<h2>Verantwortlich</h2><p>NOMAD BIER, ${ph('Name und Adresse')}, E-Mail: <a href="mailto:${N.site.email}">${N.site.email}</a></p>
+<h2>Verantwortlich</h2><p>NOMAD BIER, Tasberg 31A, 1717 St. Ursen, E-Mail: <a href="mailto:${N.site.email}">${N.site.email}</a></p>
 <h2>Besuch der Website</h2><p>Die Website verwendet keine Cookies, keine Analyse-Werkzeuge und keine externen Schriften. Gehostet wird sie bei GitHub Pages. Dabei kann GitHub technische Zugriffsdaten (z. B. IP-Adresse) verarbeiten.</p>
 <h2>Warenkorb</h2><p>Der Warenkorb wird nur lokal im Speicher Ihres Browsers abgelegt und nicht an uns übermittelt, bis Sie eine Bestellung absenden.</p>
 <h2>Bestellung</h2><p>Bei einer Bestellung erfassen wir Vorname, Nachname, E-Mail-Adresse, Telefonnummer, gewünschte Abholart, den optionalen Kommentar sowie Produkte, Mengen, Preise, Datum und Uhrzeit. Die Angaben werden über Google Apps Script in einer privaten Google-Tabelle gespeichert (Google LLC, Server können ausserhalb der Schweiz stehen) und nur zur Abwicklung der Bestellung verwendet.</p>
