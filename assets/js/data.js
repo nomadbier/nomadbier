@@ -54,12 +54,13 @@
         image: 'assets/img/etikette.jpg',
         imageSmall: 'assets/img/etikette-600.jpg',
         prices: { single: 390, six: 360, crate: 330 }, // Rappen pro Flasche
-        region: null,
+        region: 'freiburg',
+        origin: 'Kanton Freiburg, Sensebezirk, Heitenried',
         available: true,
         teaser: 'Das erste Bier von NOMAD BIER.',
-        description: '[Platzhalter: Beschreibung des Hintercheer Lagers – Farbe, Aroma, Geschmack, passende Speisen. Bitte nur bestätigte Angaben eintragen.]',
+        description: 'Hell, süffig, handgebraut.\n\nManchmal braucht es nicht viel: gutes Malz, feinen Hopfen und Zeit. Unser Hintercheer Lager ist ein helles Bier mit sanfter Malznote, dezenter Bittere und einem blumig-würzigen Hauch von Tettnanger Hopfen. Frisch, unkompliziert und mit trockenem Abgang, der Lust auf den nächsten Schluck macht.\n\nWir brauen in kleinen Suden. Nach der Gärung reift unser Lager in der Flasche weiter, wo auch seine natürliche Kohlensäure entsteht.\n\nPasst zu: Grillabend, Käseplatte, Brezel oder einfach zum Feierabend.',
         story: '[Platzhalter: Die Geschichte hinter dem Hintercheer Lager – Name, Idee, Menschen dahinter.]',
-        regionNote: 'Der genaue Standort ist noch nicht bestätigt und wird nach der Bestätigung auf der Bierkarte eingetragen.'
+        regionNote: 'Angefangen hat alles im Sensebezirk im Kanton Freiburg – genauer im Hintercheer, in einem alten Wohnwagen. Keine Hochglanz-Anlage, sondern improvisierte Brautage, Dampf unterm Dach und das Herantasten daran, wie aus Malz, Hopfen, Hefe und Zeit ein sauberes Bier wird.\n\nFür uns ist das kein zufälliger Startpunkt. Im Hintercheer sind wir teilweise aufgewachsen – und mit den Geschichten rund um die Hintercheerbande. Wer hier gross wird, kennt den Ort nicht aus dem Prospekt, sondern aus Erzählungen, Wegen und Abenden, die länger dauern als geplant.\n\nGenau dort gehört unser erstes Bier hin: auf die Freiburger Ecke unserer Bierkarte. NOMAD BIER zieht weiter, von Ort zu Ort und Sud zu Sud – der Planwagen auf der Etikette erinnert daran. Aber der Ausgangspunkt bleibt der Sensebezirk. Ohne grosse Legende, dafür mit Herkunft.'
       }
     ]
   };
