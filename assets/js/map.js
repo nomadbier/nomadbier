@@ -112,7 +112,7 @@
     if (beerId) bs = bs.filter(function (b) { return b.id === beerId; });
     var h = '<h2 tabindex="-1" id="info-titel">' + R.esc(r.name) + '</h2>';
     if (bs.length) {
-      h += bs.map(function (b) { return '<div class="info-bier"><img src="' + root + (b.imageSmall || b.image) + '" width="200" height="200" alt="Etikette des ' + R.esc(b.name) + '"><div><h3>' + R.esc(b.name) + '</h3><p class="fakten">' + R.esc(b.style) + ', ' + R.facts(b) + '</p>' + (b.regionDetail ? '<p class="fakten">' + R.esc(b.regionDetail) + '</p>' : '') + R.paras(b.story, 1) + '<p><a class="btn" href="' + root + 'biere/' + b.id + '/">Zum Bier</a></p></div></div>'; }).join('');
+      h += bs.map(function (b) { return '<div class="info-bier"><img src="' + root + (b.imageSmall || b.image) + '" width="200" height="200" alt="Etikette des ' + R.esc(b.name) + '"><div><h3>' + R.esc(b.name) + '</h3><p class="fakten">' + R.esc(b.style) + ', ' + R.facts(b) + '</p>' + (b.regionDetail ? '<p class="fakten">' + R.esc(b.regionDetail) + '</p>' : '') + R.firstPara(b.story) + '<p><a class="btn" href="' + root + 'biere/' + b.id + '/">Zum Bier</a></p></div></div>'; }).join('');
     } else {
       h += '<p>In dieser Region ist noch kein Bier eingetragen.</p>';
     }
@@ -123,7 +123,7 @@
   }
   function intro() {
     var open = N.beers.filter(function (b) { return !b.region; });
-    panel.innerHTML = '<h2>Bierkarte</h2><p>Wählen Sie eine Region oder eine Markierung. Der Kanton Freiburg ist schraffiert hervorgehoben.</p>' +
+    panel.innerHTML = '<h2>Bierkarte</h2><p>Wählen Sie eine Region oder eine Markierung.</p>' +
       (open.length ? '<h3>Noch nicht zugeordnet</h3><ul class="offen">' + open.map(function (b) { return '<li><a href="' + root + 'biere/' + b.id + '/">' + R.esc(b.name) + '</a><span>' + R.esc(b.regionNote || '') + '</span></li>'; }).join('') + '</ul>' : '');
   }
   intro();

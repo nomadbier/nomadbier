@@ -17,9 +17,17 @@
       if (max) parts = parts.slice(0, max);
       return parts.map(function (t) {
         if (/^\[Platzhalter/.test(t)) return '<p>' + R.txt(t) + '</p>';
+        if (/^### /.test(t)) return '<h3 class="story-titel">' + R.esc(t.slice(4)) + '</h3>';
+        var fett = /^\*\*(.+)\*\*$/.exec(t);
+        if (fett) return '<p><strong>' + R.esc(fett[1]) + '</strong></p>';
         var m = /^(Passt zu:)(.*)$/.exec(t);
         return '<p>' + (m ? '<strong>' + R.esc(m[1]) + '</strong>' + R.esc(m[2]) : R.esc(t)) + '</p>';
       }).join('');
+    };
+    /* Erster Textabsatz ohne Titel (für die Info-Box der Bierkarte) */
+    R.firstPara = function (s) {
+      var parts = String(s).split(/\n\s*\n/).filter(function (t) { return !/^### /.test(t); });
+      return parts.length ? R.paras(parts[0]) : '';
     };
     R.place = function (b) {
       var r = b.region && N.region(b.region);
@@ -41,19 +49,18 @@
     R.beerCard = function (b, root) {
       var url = root + 'biere/' + b.id + '/';
       return '<article class="bier-karte rahmen">' +
-        '<a class="bier-bild" href="' + url + '"><img src="' + root + (b.imageSmall || b.image) + '" width="600" height="599" loading="lazy" alt="Etikette des ' + R.esc(b.name) + '"></a>' +
+        '<a class="bier-bild" href="' + url + '"><img src="' + root + (b.imageSmall || b.image) + '" width="900" height="900" loading="lazy" alt="Etikette des ' + R.esc(b.name) + '"></a>' +
         '<div class="bier-text"><h3><a href="' + url + '">' + R.esc(b.name) + '</a></h3>' +
         '<p class="fakten">' + R.esc(b.style) + ', ' + R.facts(b) + '</p>' +
         '<p>' + R.txt(b.teaser || '') + '</p>' +
-        '<p class="preis-ab">Einzelflasche ' + N.chf(b.prices.single) + ', ab Sixpack ' + N.chf(b.prices.six) + ' pro Flasche</p>' +
+        '<p class="preis-ab">Ab ' + N.chf(Math.min.apply(null, Object.keys(b.prices).map(function (k) { return b.prices[k]; }))) + '</p>' +
         '<p class="knoepfe"><a class="btn" href="' + url + '">Zum Bier</a> <a class="btn btn-hell" href="' + root + 'shop/?add=' + b.id + '">Bestellen</a></p></div></article>';
     };
 
     R.beerDetail = function (b, root) {
-      var url = N.site.url + '/biere/' + b.id + '/';
       var reg = b.region ? R.esc(R.place(b)) : '<span class="ph">Noch nicht zugeordnet</span>';
       return '<article class="bier-detail container">' +
-        '<div class="bier-detail-bild rahmen"><img src="' + root + b.image + '" width="1200" height="1198" alt="Etikette des ' + R.esc(b.name) + '"></div>' +
+        '<div class="bier-detail-bild rahmen"><img src="' + root + b.image + '" width="1600" height="1600" alt="Etikette des ' + R.esc(b.name) + '"></div>' +
         '<div class="bier-detail-text"><h1>' + R.esc(b.name) + '</h1>' +
         '<p class="lead">' + R.txt(b.teaser || '') + '</p>' +
         '<dl class="daten"><div><dt>Bierstil</dt><dd>' + R.esc(b.style) + '</dd></div>' +
@@ -61,12 +68,12 @@
         '<div><dt>Alkoholgehalt</dt><dd>' + String(b.abv).replace('.', ',') + '\u00a0%\u00a0Vol.</dd></div>' +
         '<div><dt>Herkunftsregion</dt><dd>' + reg + '</dd></div></dl>' +
         '<h2>Beschreibung</h2>' + R.paras(b.description) + (b.note ? '<p class="hinweis">' + R.esc(b.note) + '</p>' : '') +
-        '<h2>Geschichte und Region</h2>' + R.paras(b.story) +
+        '<h2>Geschichte</h2>' + R.paras(b.story) +
         (b.region || !b.regionNote ? '' : '<p class="hinweis">' + R.esc(b.regionNote) + '</p>') +
         '<h2>Preise</h2><div class="tabelle-wrap"><table class="preise"><thead><tr><th>Gebinde</th><th>Pro Flasche</th><th class="num">Total</th></tr></thead><tbody>' + R.priceRows(b) + '</tbody></table></div>' +
         '<p class="knoepfe"><a class="btn" href="' + root + 'shop/?add=' + b.id + '">Zum Shop</a> ' +
         '<a class="btn btn-hell" href="' + root + 'bierkarte/#' + b.id + '">Auf der Bierkarte</a></p>' +
-        '<p class="qr-url">Dauerhafte Adresse für den QR-Code auf der Etikette:<br><code>' + R.esc(url) + '</code></p></div></article>';
+        '</div></article>';
     };
 
     R.jsonLd = function (b) {

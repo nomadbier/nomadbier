@@ -16,6 +16,7 @@ const NAV = [['biere/', 'Biere'], ['bierkarte/', 'Bierkarte'], ['geschichte/', '
 const ORN = '<div class="orn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l3.2 8.8L24 12l-8.8 2.2L12 23l-3.2-8.8L0 12l8.8-2.2z"/></svg></div>';
 const ph = (t) => `<span class="ph">[Platzhalter: ${esc(t)}]</span>`;
 const pages = [];
+const TEAM = ['Sandro Glauser', 'Fabian Portmann', 'Sven Vonlanthen'];
 
 function layout(o) {
   const root = o.root !== undefined ? o.root : '../'.repeat(o.depth || 0);
@@ -53,8 +54,9 @@ ${o.jsonld ? `<script type="application/ld+json">${o.jsonld}</script>` : ''}
 ${o.body}
 </main>
 <footer class="fuss"><div class="container"><div class="fuss-raster">
-<div><a class="fuss-logo" href="${root}" aria-label="NOMAD BIER, zur Startseite"><img src="${root}assets/logo/nomad-etikette.svg" width="112" height="112" alt="NOMAD BIER" loading="lazy"></a>
-<p>Schweizer Craft-Bier mit Wanderlust.</p></div>
+<div><a class="fuss-logo" href="${root}" aria-label="NOMAD BIER, zur Startseite"><img src="${root}assets/logo/nomad-logo.svg" width="96" height="96" alt="NOMAD BIER"></a>
+<p>Schweizer Craft-Bier mit Wanderlust.</p>
+<p class="fuss-namen">${TEAM.join(', ')}</p></div>
 <div><h2>Seiten</h2><ul>${NAV.map(([h, t]) => `<li><a href="${root}${h}">${t}</a></li>`).join('')}</ul></div>
 <div><h2>Kontakt</h2><ul><li><a href="mailto:${N.site.email}">${N.site.email}</a></li>
 <li><a href="https://www.instagram.com/nomad_bier/" target="_blank" rel="noopener">Instagram: nomad_bier</a></li></ul></div>
@@ -76,7 +78,7 @@ add('', {
 <h1>${esc(N.site.slogan)}</h1>
 <p class="lead">Mit dem Hintercheer Lager hat die Reise begonnen.</p>
 <p class="knoepfe"><a class="btn" href="biere/">Unsere Biere</a> <a class="btn btn-hell" href="geschichte/">Unsere Geschichte</a> <a class="btn btn-hell" href="shop/">Zum Shop</a></p></div>
-<figure class="hero-etikett"><img src="assets/img/etikette-600.jpg" width="600" height="599" alt="Etikette von NOMAD BIER mit Planwagen und Damast-Muster"><figcaption>${esc(first.name)}, ${R.facts(first)}</figcaption></figure></div></section>
+<figure class="hero-etikett"><img src="assets/img/etikette-600.jpg" width="900" height="900" alt="Etikette von NOMAD BIER mit Planwagen und Damast-Muster"><figcaption>${esc(first.name)}, ${R.facts(first)}</figcaption></figure></div></section>
 <section class="abschnitt"><div class="container"><div class="zentriert"><h2>Unser erstes Bier</h2>${ORN}</div><div class="bier-raster" data-bierliste>${N.beers.map((b) => R.beerCard(b, '')).join('')}</div></div></section>
 <section class="abschnitt gruen"><div class="container zwei"><div><h2>Bier, Regionen und Geschichten</h2>
 <p>NOMAD BIER verbindet Bier mit Orten und Erzählungen. Auf der Bierkarte der Schweiz finden Sie jedes Bier bei seiner Region.</p>
@@ -98,7 +100,8 @@ add('ueber-uns/', {
 <h2>Vision</h2><p>Unsere Vision ist es, wie Nomaden mit unserem Planwagen und unserer Brauerei immer wieder aufzubrechen, neue Biersorten zu entdecken und dabei neue Regionen der Schweiz zu erforschen.</p>
 <p>Jedes neue Rezept soll seine eigene Geschichte erzählen – inspiriert von einer Region, ihren Besonderheiten und einer Idee, die uns begeistert.</p>
 <p>So verbinden wir Bier, Handwerk und Geschichten und nehmen euch mit auf unsere Reise durch die Schweiz.</p>
-<h2>Bier, Regionen und Geschichten</h2><p>Jedes Bier von NOMAD BIER soll einer Schweizer Region und einer eigenen Geschichte zugeordnet werden. Auf der <a href="../bierkarte/">Bierkarte</a> wird diese Verbindung sichtbar.</p></div>
+<h2>Bier, Regionen und Geschichten</h2><p>Jedes Bier von NOMAD BIER soll einer Schweizer Region und einer eigenen Geschichte zugeordnet werden. Auf der <a href="../bierkarte/">Bierkarte</a> wird diese Verbindung sichtbar.</p>
+<p class="fakten">Hinter NOMAD BIER stehen Sandro Glauser, Fabian Portmann und Sven Vonlanthen.</p></div>
 <div><div class="foto-ph rahmen">${ph('Foto: Team oder Brauerei')}</div><p class="fakten zentriert" style="margin-top:1rem">Das Logo trägt das Jahr 2025.</p></div></div>
 <div class="container zentriert" style="padding-bottom:4rem"><p class="knoepfe" style="justify-content:center"><a class="btn" href="../biere/">Unsere Biere</a> <a class="btn btn-hell" href="../geschichte/">Unsere Geschichte</a></p></div>`
 });
@@ -130,7 +133,7 @@ add('geschichte/', {
     `<div class="container"><ol class="zeitleiste">` +
     tl('2025', 'Gründungsjahr', 'NOMAD BIER wird gegründet.') +
     tl('2025–2026', 'Probephase', 'Wir tasten uns an Rezept und Handwerk heran.') +
-    tl('Juli 2026', 'Neues Team', 'Wir sind jetzt zu dritt.') +
+    tl('Juli 2026', 'Neues Team', 'Wir sind jetzt zu dritt: Sandro Glauser, Fabian Portmann und Sven Vonlanthen.') +
     tl('September 2026', 'Neuer Standort', 'Unsere Brauerei zieht um: nach Tasberg in St. Ursen.') +
     tl('Januar 2027', 'Unser erstes Bier', `${esc(first.name)}. <a href="../biere/${first.id}/">Zum Bier</a>`) +
     `</ol></div>`

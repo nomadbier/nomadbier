@@ -43,7 +43,7 @@
           '<span class="gebinde-preis">' + chf(N.packTotal(b, p.id)) + '</span></label>';
       }).join('');
       return '<article class="shop-bier rahmen" id="p-' + b.id + '" data-beer="' + b.id + '">' +
-        '<img src="' + root + (b.imageSmall || b.image) + '" width="600" height="599" alt="Etikette des ' + esc(b.name) + '" loading="lazy">' +
+        '<img src="' + root + (b.imageSmall || b.image) + '" width="900" height="900" alt="Etikette des ' + esc(b.name) + '" loading="lazy">' +
         '<div><h3><a href="' + root + 'biere/' + b.id + '/">' + esc(b.name) + '</a></h3><p class="fakten">' + esc(b.style) + ', ' + R.facts(b) + '</p>' +
         '<fieldset><legend>Gebinde wählen</legend>' + packs + '</fieldset>' +
         '<div class="zeile"><div class="stepper" role="group" aria-label="Anzahl Gebinde"><button type="button" data-act="minus" aria-label="Weniger">−</button>' +
