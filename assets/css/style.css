@@ -202,6 +202,5 @@ input[type=text], input[type=email], input[type=tel], textarea { width: 100%; fo
 
 .daten-breit { grid-column: 1 / -1; }
 .hopfen { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
-.hopfen a { color: inherit; text-decoration-color: var(--messing); text-underline-offset: .2em; } .hopfen a:hover { color: var(--rot); }
 .karte-link { display: block; text-decoration: none; } .karte-link .karte-wrap { pointer-events: none; }
 .team-illu { padding: .6rem; } .team-illu img { display: block; width: 100%; height: auto; }

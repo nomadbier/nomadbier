@@ -61,14 +61,14 @@
     R.beerDetail = function (b, root) {
       var reg = b.region ? R.esc(R.place(b)) : '<span class="ph">Noch nicht zugeordnet</span>';
       return '<article class="bier-detail container">' +
-        '<div class="bier-detail-bild rahmen"><img src="' + root + b.image + '" width="1600" height="1600" alt="Etikette des ' + R.esc(b.name) + '"></div>' +
+        '<div class="bier-detail-bild rahmen"><img src="' + root + (b.logoImage || b.image) + '" width="' + (b.logoImage ? 1000 : 1600) + '" height="' + (b.logoImage ? 1000 : 1600) + '" alt="' + (b.logoImage ? 'NOMAD BIER Logo mit Planwagen vor Ornament-Hintergrund' : 'Etikette des ' + R.esc(b.name)) + '"></div>' +
         '<div class="bier-detail-text"><h1>' + R.esc(b.name) + '</h1>' +
         '<p class="lead">' + R.txt(b.teaser || '') + '</p>' +
         '<dl class="daten"><div><dt>Bierstil</dt><dd>' + R.esc(b.style) + '</dd></div>' +
         '<div><dt>Flaschengrösse</dt><dd>' + b.sizeCl + '\u00a0cl</dd></div>' +
         '<div><dt>Alkoholgehalt</dt><dd>' + String(b.abv).replace('.', ',') + '\u00a0%\u00a0Vol.</dd></div>' +
         '<div><dt>Herkunftsregion</dt><dd>' + reg + '</dd></div>' +
-        (b.hops && b.hops.length ? '<div class="daten-breit"><dt>Hopfen</dt><dd><ul class="hopfen">' + b.hops.map(function (h) { return '<li><a href="' + R.esc(h.url) + '" target="_blank" rel="noopener noreferrer">' + R.esc(h.name) + '</a></li>'; }).join('') + '</ul></dd></div>' : '') + '</dl>' +
+        (b.hops && b.hops.length ? '<div class="daten-breit"><dt>Hopfen</dt><dd><ul class="hopfen">' + b.hops.map(function (h) { return '<li>' + R.esc(h.name) + '</li>'; }).join('') + '</ul></dd></div>' : '') + '</dl>' +
         '<h2>Beschreibung</h2>' + R.paras(b.description) + (b.note ? '<p class="hinweis">' + R.esc(b.note) + '</p>' : '') +
         '<h2>Geschichte</h2>' + R.paras(b.story) +
         (b.region || !b.regionNote ? '' : '<p class="hinweis">' + R.esc(b.regionNote) + '</p>') +

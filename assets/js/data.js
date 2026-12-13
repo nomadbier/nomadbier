@@ -60,8 +60,8 @@
         regionLabel: 'Freiburg, Sensebezirk, Heitenried', // Anzeige auf der Detailseite
         logoImage: 'assets/img/logo-etikette.jpg',        // Logo-Ausschnitt der Etikette (Startseite)
         hops: [
-          { name: 'CH-BIO Magnum ES 12.7%', url: 'https://www.brauundrauchshop.ch/ch-bio-magnum-es-127-2' },
-          { name: 'Tettnanger 3.2% CH', url: 'https://www.brauundrauchshop.ch/tettnanger-32-ch' }
+          { name: 'CH-BIO Magnum ES 12.7%' },
+          { name: 'Tettnanger 3.2% CH' }
         ],
         lon: 7.29, lat: 46.84, // Lage der Markierung (Heitenried)
         available: true,

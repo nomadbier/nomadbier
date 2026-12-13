@@ -110,7 +110,7 @@ add('ueber-uns/', {
 /* ---------- Biere ---------- */
 add('biere/', {
   title: 'Unsere Biere', desc: 'Alle Biere von NOMAD BIER im Überblick: Bierstil, Flaschengrösse, Alkoholgehalt und Preise.',
-  body: head('Unsere Biere', 'Schweizer Craft-Bier, Flasche für Flasche.') + `<div class="container bier-raster" data-bierliste style="padding-bottom:4rem">${N.beers.map((b) => R.beerCard(b, '../')).join('')}</div>`
+  body: head('Unsere Biere', 'Schweizer Craft-Bier, Flasche für Flasche.') + `<div class="container bier-raster" data-bierliste style="padding-bottom:4rem">${N.beers.map((b) => R.beerCard(b, '../', true)).join('')}</div>`
 });
 N.beers.forEach((b) => add(`biere/${b.id}/`, {
   title: b.name, desc: `${b.name}: ${b.style} von NOMAD BIER, ${b.sizeCl} cl, ${String(b.abv).replace('.', ',')} % Vol. Ab CHF ${(b.prices.crate / 100).toFixed(2)} pro Flasche.`,

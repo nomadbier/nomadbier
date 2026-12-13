@@ -25,7 +25,7 @@
   if (window.NOMAD && window.NOMAD_RENDER) {
     var R = window.NOMAD_RENDER, N = window.NOMAD;
     var list = document.querySelector('[data-bierliste]');
-    if (list && !list.children.length) list.innerHTML = N.beers.map(function (b) { return R.beerCard(b, root); }).join('');
+    if (list && !list.children.length) list.innerHTML = N.beers.map(function (b) { return R.beerCard(b, root, true); }).join('');
     var det = document.querySelector('[data-bier]');
     if (det && !det.children.length) {
       var b = N.beer(det.getAttribute('data-bier'));
