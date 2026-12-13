@@ -11,7 +11,7 @@
       name: 'NOMAD BIER',
       url: 'https://nomadbier.ch',
       email: 'nomadbier@gmail.com',
-      slogan: 'Schweizer Craft-Bier mit Wanderlust.'
+      slogan: 'Schweizer Bier mit Wanderlust.'
     },
     maxQty: 50,
 
@@ -57,6 +57,12 @@
         prices: { single: 390, six: 360, crate: 330 }, // Rappen pro Flasche
         region: 'freiburg',
         regionDetail: 'Sensebezirk, Heitenried',
+        regionLabel: 'Freiburg, Sensebezirk, Heitenried', // Anzeige auf der Detailseite
+        logoImage: 'assets/img/logo-etikette.jpg',        // Logo-Ausschnitt der Etikette (Startseite)
+        hops: [
+          { name: 'CH-BIO Magnum ES 12.7%', url: 'https://www.brauundrauchshop.ch/ch-bio-magnum-es-127-2' },
+          { name: 'Tettnanger 3.2% CH', url: 'https://www.brauundrauchshop.ch/tettnanger-32-ch' }
+        ],
         lon: 7.29, lat: 46.84, // Lage der Markierung (Heitenried)
         available: true,
         teaser: 'Hell, süffig, handgebraut.',

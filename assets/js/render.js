@@ -31,7 +31,7 @@
     };
     R.place = function (b) {
       var r = b.region && N.region(b.region);
-      return r ? r.name + (b.regionDetail ? ', ' + b.regionDetail : '') : 'Noch nicht zugeordnet';
+      return r ? (b.regionLabel || r.name + (b.regionDetail ? ', ' + b.regionDetail : '')) : 'Noch nicht zugeordnet';
     };
     R.regionName = function (b) {
       var r = b.region && N.region(b.region);
@@ -46,10 +46,11 @@
       }).join('');
     };
 
-    R.beerCard = function (b, root) {
+    R.beerCard = function (b, root, logo) {
+      var useLogo = logo && b.logoImage;
       var url = root + 'biere/' + b.id + '/';
       return '<article class="bier-karte rahmen">' +
-        '<a class="bier-bild" href="' + url + '"><img src="' + root + (b.imageSmall || b.image) + '" width="900" height="900" loading="lazy" alt="Etikette des ' + R.esc(b.name) + '"></a>' +
+        '<a class="bier-bild" href="' + url + '"><img src="' + root + (useLogo ? b.logoImage : (b.imageSmall || b.image)) + '" width="' + (useLogo ? 1000 : 900) + '" height="' + (useLogo ? 1000 : 900) + '" loading="lazy" alt="' + (useLogo ? 'NOMAD BIER Logo mit Planwagen vor Ornament-Hintergrund' : 'Etikette des ' + R.esc(b.name)) + '"></a>' +
         '<div class="bier-text"><h3><a href="' + url + '">' + R.esc(b.name) + '</a></h3>' +
         '<p class="fakten">' + R.esc(b.style) + ', ' + R.facts(b) + '</p>' +
         '<p>' + R.txt(b.teaser || '') + '</p>' +
@@ -66,7 +67,8 @@
         '<dl class="daten"><div><dt>Bierstil</dt><dd>' + R.esc(b.style) + '</dd></div>' +
         '<div><dt>Flaschengrösse</dt><dd>' + b.sizeCl + '\u00a0cl</dd></div>' +
         '<div><dt>Alkoholgehalt</dt><dd>' + String(b.abv).replace('.', ',') + '\u00a0%\u00a0Vol.</dd></div>' +
-        '<div><dt>Herkunftsregion</dt><dd>' + reg + '</dd></div></dl>' +
+        '<div><dt>Herkunftsregion</dt><dd>' + reg + '</dd></div>' +
+        (b.hops && b.hops.length ? '<div class="daten-breit"><dt>Hopfen</dt><dd><ul class="hopfen">' + b.hops.map(function (h) { return '<li><a href="' + R.esc(h.url) + '" target="_blank" rel="noopener noreferrer">' + R.esc(h.name) + '</a></li>'; }).join('') + '</ul></dd></div>' : '') + '</dl>' +
         '<h2>Beschreibung</h2>' + R.paras(b.description) + (b.note ? '<p class="hinweis">' + R.esc(b.note) + '</p>' : '') +
         '<h2>Geschichte</h2>' + R.paras(b.story) +
         (b.region || !b.regionNote ? '' : '<p class="hinweis">' + R.esc(b.regionNote) + '</p>') +

@@ -104,6 +104,11 @@
   });
   svg.appendChild(gM);
   host.appendChild(svg);
+  if (!panel) { // Startseite: dieselbe Karte als Vorschau, ohne Info-Feld (Klick führt zur Bierkarte)
+    svg.querySelectorAll('[tabindex],[role]').forEach(function (e) { e.removeAttribute('tabindex'); e.removeAttribute('role'); });
+    svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); svg.removeAttribute('role');
+    return;
+  }
 
   // Info-Panel
   function beersIn(id) { return N.beers.filter(function (b) { return b.region === id; }); }

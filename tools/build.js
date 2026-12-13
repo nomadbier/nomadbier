@@ -72,18 +72,19 @@ const first = N.beers[0];
 
 /* ---------- Startseite ---------- */
 add('', {
+  scripts: ['map.js'],
   desc: 'NOMAD BIER ist eine Schweizer Craft-Bier-Marke. Entdecken Sie das Hintercheer Lager, die Bierkarte der Schweiz und bestellen Sie direkt im Shop.',
   jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'NOMAD BIER', url: N.site.url, email: N.site.email, sameAs: ['https://www.instagram.com/nomad_bier/'], logo: N.site.url + '/assets/logo/nomad-logo.svg' }),
   body: `<section class="hero"><div class="container hero-innen"><div>
 <h1>${esc(N.site.slogan)}</h1>
 <p class="lead">Mit dem Hintercheer Lager hat die Reise begonnen.</p>
 <p class="knoepfe"><a class="btn" href="biere/">Unsere Biere</a> <a class="btn btn-hell" href="geschichte/">Unsere Geschichte</a> <a class="btn btn-hell" href="shop/">Zum Shop</a></p></div>
-<figure class="hero-etikett"><img src="assets/img/etikette-600.jpg" width="900" height="900" alt="Etikette von NOMAD BIER mit Planwagen und Damast-Muster"><figcaption>${esc(first.name)}, ${R.facts(first)}</figcaption></figure></div></section>
-<section class="abschnitt"><div class="container"><div class="zentriert"><h2>Unser erstes Bier</h2>${ORN}</div><div class="bier-raster" data-bierliste>${N.beers.map((b) => R.beerCard(b, '')).join('')}</div></div></section>
+<figure class="hero-etikett"><img src="assets/img/logo-etikette.jpg" width="1000" height="1000" alt="NOMAD BIER Logo mit Planwagen vor Ornament-Hintergrund"><figcaption>${esc(first.name)}, ${R.facts(first)}</figcaption></figure></div></section>
+<section class="abschnitt"><div class="container"><div class="zentriert"><h2>Unser erstes Bier</h2>${ORN}</div><div class="bier-raster" data-bierliste>${N.beers.map((b) => R.beerCard(b, '', true)).join('')}</div></div></section>
 <section class="abschnitt gruen"><div class="container zwei"><div><h2>Bier, Regionen und Geschichten</h2>
 <p>NOMAD BIER verbindet Bier mit Orten und Erzählungen. Auf der Bierkarte der Schweiz finden Sie jedes Bier bei seiner Region.</p>
 <p class="knoepfe"><a class="btn" href="bierkarte/">Zur Bierkarte</a> <a class="btn btn-hell" href="ueber-uns/">Über NOMAD BIER</a></p></div>
-<div class="foto-ph rahmen" style="background-color:var(--perg);color:var(--braun)">${ph('Foto oder Illustration, z. B. Brauerei oder Region')}</div></div></section>
+<a class="karte-link" href="bierkarte/" aria-label="Zur Bierkarte der Schweiz"><div class="karte-wrap" id="karte"></div></a></div></section>
 <section class="abschnitt"><div class="container zwei"><div><h2>Direkt bei uns bestellen</h2>
 <p>Bestellen Sie das ${esc(first.name)} als Einzelflasche, Sixpack oder 24er-Kiste. Bezahlt wird nach Vereinbarung, ein Versand ist nicht vorgesehen. Die Abholung erfolgt nach Vereinbarung per privater Übergabe oder bei der Brauerei.</p>
 <p class="knoepfe"><a class="btn" href="shop/">Zum Shop</a></p></div>
@@ -102,7 +103,7 @@ add('ueber-uns/', {
 <p>So verbinden wir Bier, Handwerk und Geschichten und nehmen euch mit auf unsere Reise durch die Schweiz.</p>
 <h2>Bier, Regionen und Geschichten</h2><p>Jedes Bier von NOMAD BIER soll einer Schweizer Region und einer eigenen Geschichte zugeordnet werden. Auf der <a href="../bierkarte/">Bierkarte</a> wird diese Verbindung sichtbar.</p>
 <p class="fakten">Hinter NOMAD BIER stehen Sandro Glauser, Fabian Portmann und Sven Vonlanthen.</p></div>
-<div><div class="foto-ph rahmen">${ph('Foto: Team oder Brauerei')}</div><p class="fakten zentriert" style="margin-top:1rem">Das Logo trägt das Jahr 2025.</p></div></div>
+<div><div class="rahmen team-illu"><img src="../assets/img/team.svg" width="640" height="480" alt="Stilisierte Illustration des NOMAD-BIER-Teams: drei Männer, ein grosser mit blonden Haaren und Oberlippenbart, ein kleinerer mit Mütze und kurzem Vollbart, einer mit Hut und feinem Vollbart" loading="lazy"></div></div></div>
 <div class="container zentriert" style="padding-bottom:4rem"><p class="knoepfe" style="justify-content:center"><a class="btn" href="../biere/">Unsere Biere</a> <a class="btn btn-hell" href="../geschichte/">Unsere Geschichte</a></p></div>`
 });
 
@@ -162,20 +163,19 @@ add('kontakt/', {
 /* ---------- Impressum / Datenschutz ---------- */
 add('impressum/', {
   title: 'Impressum', desc: 'Impressum von NOMAD BIER.',
-  body: head('Impressum') + `<div class="container text-seite"><p class="hinweis">Diese Seite ist eine Vorlage. Bitte alle Platzhalter mit den korrekten Angaben ersetzen und die rechtlichen Pflichtangaben prüfen.</p>
+  body: head('Impressum') + `<div class="container text-seite">
 <h2>Betreiber</h2><p>NOMAD BIER<br>Inhaber/in: ${ph('Name')}<br>Rechtsform: ${ph('z. B. Einzelfirma, Verein, GmbH')}<br>Adresse: Tasberg 31A, 1717 St. Ursen<br>Land: Schweiz</p>
-<h2>Kontakt</h2><p>E-Mail: <a href="mailto:${N.site.email}">${N.site.email}</a><br>Telefon: ${ph('optional')}</p>
-<h2>Handelsregister und UID</h2><p>${ph('Falls vorhanden: UID-Nummer und Handelsregistereintrag')}</p>
-<h2>Haftungsausschluss</h2><p>${ph('Haftungsausschluss und Urheberrechtshinweis nach Bedarf')}</p></div>`
+<h2>Kontakt</h2><p>E-Mail: <a href="mailto:${N.site.email}">${N.site.email}</a></p></div>`
 });
 add('datenschutz/', {
   title: 'Datenschutz', desc: 'Datenschutzhinweise von NOMAD BIER.',
-  body: head('Datenschutz') + `<div class="container text-seite"><p class="hinweis">Diese Seite ist eine Vorlage und ersetzt keine Rechtsberatung. Bitte Platzhalter ausfüllen und den Text prüfen.</p>
+  body: head('Datenschutz') + `<div class="container text-seite">
 <h2>Verantwortlich</h2><p>NOMAD BIER, Tasberg 31A, 1717 St. Ursen, E-Mail: <a href="mailto:${N.site.email}">${N.site.email}</a></p>
 <h2>Besuch der Website</h2><p>Die Website verwendet keine Cookies, keine Analyse-Werkzeuge und keine externen Schriften. Gehostet wird sie bei GitHub Pages. Dabei kann GitHub technische Zugriffsdaten (z. B. IP-Adresse) verarbeiten.</p>
 <h2>Warenkorb</h2><p>Der Warenkorb wird nur lokal im Speicher Ihres Browsers abgelegt und nicht an uns übermittelt, bis Sie eine Bestellung absenden.</p>
 <h2>Bestellung</h2><p>Bei einer Bestellung erfassen wir Vorname, Nachname, E-Mail-Adresse, Telefonnummer, gewünschte Abholart, den optionalen Kommentar sowie Produkte, Mengen, Preise, Datum und Uhrzeit. Die Angaben werden über Google Apps Script in einer privaten Google-Tabelle gespeichert (Google LLC, Server können ausserhalb der Schweiz stehen) und nur zur Abwicklung der Bestellung verwendet.</p>
-<h2>Aufbewahrung</h2><p>${ph('Aufbewahrungsdauer der Bestelldaten festlegen')}</p>
+<h2>Aufbewahrung</h2><p>Bestelldaten, die zugleich Geschäfts- oder Buchhaltungsunterlagen sind (zum Beispiel Buchungsbelege und Geschäftskorrespondenz zu einer Bestellung), bewahren wir während zehn Jahren auf. Diese Frist ergibt sich aus Art. 958f des Obligationenrechts (OR) und beginnt mit dem Ablauf des Geschäftsjahres, in dem der Beleg entstanden oder die Korrespondenz ein- oder ausgegangen ist.</p>
+<p>Alle übrigen personenbezogenen Bestelldaten, insbesondere Telefonnummer, E-Mail-Adresse und Kommentar, speichern wir nur so lange, wie es für die Abwicklung der Bestellung und für allfällige Rückfragen erforderlich ist. Danach löschen oder anonymisieren wir sie, soweit keine gesetzliche Aufbewahrungspflicht entgegensteht.</p>
 <h2>Ihre Rechte</h2><p>Sie können Auskunft, Berichtigung und Löschung Ihrer Daten verlangen. Schreiben Sie dazu an <a href="mailto:${N.site.email}">${N.site.email}</a>.</p></div>`
 });
 
