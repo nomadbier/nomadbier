@@ -103,7 +103,7 @@ add('ueber-uns/', {
 <p>So verbinden wir Bier, Handwerk und Geschichten und nehmen euch mit auf unsere Reise durch die Schweiz.</p>
 <h2>Bier, Regionen und Geschichten</h2><p>Jedes Bier von NOMAD BIER soll einer Schweizer Region und einer eigenen Geschichte zugeordnet werden. Auf der <a href="../bierkarte/">Bierkarte</a> wird diese Verbindung sichtbar.</p>
 <p class="fakten">Hinter NOMAD BIER stehen Sandro Glauser, Fabian Portmann und Sven Vonlanthen.</p></div>
-<div><div class="rahmen team-illu"><img src="../assets/img/team.svg" width="640" height="480" alt="Stilisierte Illustration des NOMAD-BIER-Teams: drei Männer, ein grosser mit blonden Haaren und Oberlippenbart, ein kleinerer mit Mütze und kurzem Vollbart, einer mit Hut und feinem Vollbart" loading="lazy"></div></div></div>
+<div><div class="rahmen team-illu"><img src="../assets/img/reise.jpg" width="1200" height="800" alt="Sepia-Illustration: Ein Planwagen mit drei Personen und einem Pferd fährt durch ein Bergtal, im Hintergrund ein See, eine Kirche und ein Vollmond" loading="lazy"></div></div></div>
 <div class="container zentriert" style="padding-bottom:4rem"><p class="knoepfe" style="justify-content:center"><a class="btn" href="../biere/">Unsere Biere</a> <a class="btn btn-hell" href="../geschichte/">Unsere Geschichte</a></p></div>`
 });
 
